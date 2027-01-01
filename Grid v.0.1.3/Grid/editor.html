@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Grid</title>
+
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.52.2/codemirror.min.css"></link>
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.52.2/theme/blackboard.min.css">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.52.2/addon/hint/show-hint.css">
+
+        <link rel="stylesheet" href="editorstyle.css">
+    </head>
+    <body>
+        <!-- ELEMENTS -->
+        <div id="environment" class="hflex">
+            <div id="codeside" class="vflex">
+                <div id="editor"></div>
+                <p id="debug"></p>
+            </div>
+            <div id="playside" class="vflex">
+                <canvas id="canvas" width="200" height="200"></canvas>
+                <div id="controls" class="hflex">
+                    <button id="runbutton" onclick="Run(); blur()"><img src="resources/play_2.png" ></button>
+                    <button id="stopbutton" onclick="TerminateWorker(); blur()"><img src="resources/stop_2.png"></button>
+                    <button onclick="ClearDebug(); blur()"><img src="resources/clear_console_2.png"></button>
+                    <button onclick="window.open('doc.html', '_blank'); blur()"><img src="resources/doc.png"></button>
+                    <button onclick="OpenMenu(); blur()"><img src="resources/menu.png"></button>
+                </div>
+                <br>
+                <div id="project" class="vflex">
+                    <input id="project_name" type="text" placeholder="project name...">
+                    <input id="project_desc" type="text" placeholder="project description...">
+                </div>
+            </div>
+        </div>
+        
+        
+        
+
+
+        <!-- SCRIPTS / LIBRARIES -->
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.52.2/codemirror.min.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.52.2/addon/hint/show-hint.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.52.2/addon/hint/javascript-hint.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.52.2/mode/javascript/javascript.min.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jshint/2.13.5/jshint.js"></script>
+        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.52.2/addon/edit/closebrackets.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.2.6/purify.min.js"></script>
+
+        <script src="editor.js"></script>
+    </body>
+</html>

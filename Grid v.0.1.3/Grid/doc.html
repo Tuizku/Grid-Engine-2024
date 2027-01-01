@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Grid Engine Documentation</title>
+        <link rel="stylesheet" href="menustyle.css">
+    </head>
+    <body>
+        <div id="doc" class="vflex">
+            <img id="logo" src="resources/logo.png">
+            <h1>Documentation</h1>
+
+            <div id="doc_content">
+                <h1>How to Start</h1>
+                <p>When you open a new project, you will see an async function called <span class="m">main</span>.
+                This is used for long loops (like gameloop), drawing and sleeping. Even though there
+                is this function at the start, you can have code outside of the function. Code that's
+                not inside a function will be runned too.</p>
+                <p>As many of you have probably noticed, Grid Engine uses <span class="m">Javascript</span>,
+                so you can write with a popular language and use these functions in the
+                Documentation to create a game, simulation or anything possible with a grid.
+                <a href="https://www.w3schools.com/js/default.asp" target="_blank">Javascript Tutorial</a></p>
+                <p>Now you can <span class="m">start</span> by reading this documentation. And
+                if problems arrive, you can join our <a href="https://discord.gg/HCCPFegRuP" target="_blank">discord server</a></p>
+                
+
+                <h1>Basic</h1>
+                <p><span class="m">print(<span class="v">text</span>)</span>
+                prints a text into the console.</p>
+                <p><span class="m">await sleep(<span class="v">ms</span>)</span>
+                sleeps for an amount of milliseconds. Please use this inside long loops
+                (especially when drawing). This is because the garbage collectors don't have time to free up space, without a wait.
+                If you find any lag while running your code, increasing the sleep can be a fix. Remember that await works only inside
+                async functions, like main()</p>
+
+                <h1>Grid</h1>
+                <p><span class="m">draw()</span> is used to draw the grid to the screen.
+                If you use this inside a loop, please include atleast a 1ms sleep
+                (because drawing to the canvas too often can crash the website)</p>
+                <p><span class="m">clearGrid()</span></p>
+                <p><span class="m">setGridSize(<span class="v">size</span>)</span>
+                sets the grid size in pixels. Default grid size is 20.</p>
+                <p><span class="m">setPixel(<span class="v">x, y, color</span>)</span>
+                sets one pixel into a color. All HTML colors are
+                available. (Examples -> "red", "green", "blue")</p>
+                <p><span class="m">setSquare(<span class="v">minX, minY, maxX, maxY,
+                color</span>)</span> sets every pixel in a square area
+                into a color.</p>
+                <p><span class="m">getPixel(<span class="v">x, y</span>)</span>
+                returns the pixel's color name.</p>
+                <p><span class="v">color</span> is any HTML color represented as a string.
+                If you want to erase pixels, you can set this to null.</p>
+                <p>ADVANCED: if you want to access the grid 2D array, which stores all the pixels,
+                the variable is called Grid. there's also a function called isPosInsideGrid(), but not sure if it's
+                relevant.</p>
+
+                <h1>Keyboard</h1>
+                <p><span class="m">keyDown(<span class="v">key</span>)</span>
+                returns true if the key is currently down</p>
+                <p><span class="m">keyDownOrNotUsed(<span class="v">key</span>)</span>
+                returns true if the key is down OR was down, but wasn't used.
+                This can be a lifesaver for player movement, because with this, you don't need
+                to hold the key down exactly when a new frame is runned in the gameloop.
+                REMEMBER to not use this always, because this can detect a key as down, even if it was pressed
+                at anytime during the run.</p>
+                <p><span class="m">keyPress(<span class="v">key</span>)</span>
+                returns true if the key is pressed, but after a single key has been checked
+                by this function, it wont be seen as "just pressed" anymore, until
+                user has pressed the key again.</p>
+                <p><span class="v">key</span> is the name of the key.
+                Examples -> "w", "s", " ", "Shift", "Control".</p>
+
+                <h1>Mouse</h1>
+                <p><span class="m">mouseDown()</span> returns true if the mouse's left click is down.</p>
+                <p><span class="m">mousePress()</span> returns true if the mouse's left click is pressed,
+                but after calling this function, it wont be seen as "just pressed" anymore, until
+                user has pressed the mouse's left click again.</p>
+                <p><span class="m">getMousePos()</span> gets the mouse's position inside the grid
+                in pixels. If the mouse's position was outside the grid, this returns null.
+                The returned object involves <span class="v">x and y</span> variables.
+                You can get these like usually in javascript. (Example -> getMousePos().x)</p>
+            
+                <br><br>
+                <h1>Confusing Bugs and Errors</h1>
+                <p>If you have a single <span class="b">"{" character inside a comment</span>,
+                this can silently stop the code... Removing it might help you.</p>
+                <p><span class="b">ERROR > SyntaxError: await is only valid in async functions
+                and the top level bodies of modules</span>. This error can be confusing, but basically you have
+                a syntax error in your code, that the editor did not notice. Many times this can be a bracket failure
+                -> EXAMPLE: You only have the closing bracket, but not the opening one.</p>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,8 @@
+while (true) {
+  for (let y = 0; y < GridSize; y++) {
+    for (let x = 0; x < GridSize; x++) {
+      SetPixel(x, y, "pink");
+      Draw();
+    }
+  }
+}
